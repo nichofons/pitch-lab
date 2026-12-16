@@ -1,0 +1,41 @@
+name: C++
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC, ASan+UBSan", os: ubuntu-latest, cc: gcc, cxx: g++, preset: sanitize }
+          - { name: "Linux Clang, ASan+UBSan", os: ubuntu-latest, cc: clang, cxx: clang++, preset: sanitize }
+          - { name: "Windows MSVC", os: windows-latest, preset: dev }
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned through pip so CI and local runs use the same clang-format version.
+      - run: pipx install clang-format==23.1.5
+      - name: clang-format
+        run: git ls-files '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror

@@ -1,0 +1,19 @@
+name: Data guard
+
+# Enforces the data terms in docs/data-terms.md: no data files in the repo, and no scripted
+# collection of Statcast.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/check-data-guard.sh
