@@ -1,0 +1,61 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  /** Pages that show Retrosheet data must display its notice prominently. */
+  usesRetrosheet?: boolean;
+}
+const { title, description, usesRetrosheet = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · Pitch Lab</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header><a href={import.meta.env.BASE_URL}>Pitch Lab</a></header>
+    <main id="main"><slot /></main>
+    <footer>
+      {
+        usesRetrosheet && (
+          <p class="notice">
+            The information used here was obtained free of charge from and is copyrighted by Retrosheet.
+            Interested parties may contact Retrosheet at "www.retrosheet.org".
+          </p>
+        )
+      }
+      <p>
+        Pitch flights are synthetic, generated from textbook physics. Team and player names appear as plain data;
+        Pitch Lab is not affiliated with MLB or any club.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+  }
+  .notice {
+    font-weight: 600;
+  }
+</style>
