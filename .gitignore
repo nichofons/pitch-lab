@@ -1,0 +1,31 @@
+# Data: nothing under data/ is committed. data/local/ holds Statcast files,
+# downloaded by hand for personal use; they must never leave this machine.
+/data/
+!/data/README.md
+
+# C++
+/build/
+/out/
+CMakeUserPresets.json
+
+# Rust
+/pipeline/target/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Web
+node_modules/
+/web/dist/
+/web/.astro/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
