@@ -1,0 +1,33 @@
+[project]
+name = "pitchlab"
+version = "0.1.0"
+description = "Pitch Lab data preparation, outcome models and commentary"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pitchlab_data", "pitchlab_model", "pitchlab_commentary"]
+
+[tool.setuptools.package-dir]
+pitchlab_data = "data-prep/pitchlab_data"
+pitchlab_model = "model/pitchlab_model"
+pitchlab_commentary = "commentary/pitchlab_commentary"
+
+[tool.pytest.ini_options]
+testpaths = ["data-prep/tests", "model/tests", "commentary/tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
