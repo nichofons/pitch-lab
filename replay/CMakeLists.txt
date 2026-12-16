@@ -1,0 +1,10 @@
+add_library(pitchlab_replay src/virtual_clock.cpp)
+add_library(pitchlab::replay ALIAS pitchlab_replay)
+target_include_directories(pitchlab_replay PUBLIC include)
+target_link_libraries(pitchlab_replay PRIVATE pitchlab_warnings)
+
+if(BUILD_TESTING)
+  add_executable(replay_tests tests/test_virtual_clock.cpp)
+  target_link_libraries(replay_tests PRIVATE pitchlab::replay doctest::doctest_with_main pitchlab_warnings)
+  add_test(NAME replay_tests COMMAND replay_tests)
+endif()

@@ -1,0 +1,10 @@
+add_library(pitchlab_physics src/units.cpp)
+add_library(pitchlab::physics ALIAS pitchlab_physics)
+target_include_directories(pitchlab_physics PUBLIC include)
+target_link_libraries(pitchlab_physics PRIVATE pitchlab_warnings)
+
+if(BUILD_TESTING)
+  add_executable(physics_tests tests/test_units.cpp)
+  target_link_libraries(physics_tests PRIVATE pitchlab::physics doctest::doctest_with_main pitchlab_warnings)
+  add_test(NAME physics_tests COMMAND physics_tests)
+endif()
