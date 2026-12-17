@@ -41,6 +41,11 @@ if(BUILD_TESTING)
   # Include the real standard headers instead of doctest's forward declarations of std types,
   # which recent MSVC rejects (C5285).
   target_compile_definitions(doctest_with_main PUBLIC DOCTEST_CONFIG_USE_STD_HEADERS)
+  # doctest 2.4.12 includes <ciso646>, which libstdc++ 15 flags with #warning under C++20; Clang
+  # reports it even through a system include. Only test executables link doctest.
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(doctest_with_main PUBLIC "-Wno-#warnings")
+  endif()
 endif()
 
 add_subdirectory(physics)
